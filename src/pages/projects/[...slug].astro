@@ -3,7 +3,7 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
-	const entries = await getCollection('projects');
+	const entries = (await getCollection('projects')).filter((entry) => !entry.data.hidden);
 	return entries.map((entry) => ({
 		params: { slug: entry.id },
 		props: entry,

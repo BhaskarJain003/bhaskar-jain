@@ -6,9 +6,11 @@ import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
 import previewImage from '../assets/Professional.jpg';
 
-const projects = (await getCollection('projects')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const projects = (await getCollection('projects'))
+	.filter((project) => !project.data.hidden)
+	.sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+	);
 ---
 
 <!doctype html>
